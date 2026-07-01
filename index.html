@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Duke NGT Parking Search</title>
+  <meta name="description" content="Search Duke Night Permit parking access." />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #111827;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --border: #334155;
+      --green: #16a34a;
+      --red: #dc2626;
+      --yellow: #f59e0b;
+      --input: #020617;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(180deg, #0f172a, #020617);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .app { max-width: 720px; margin: 0 auto; }
+    header { margin-bottom: 18px; }
+    h1 { margin: 0 0 8px; font-size: 1.8rem; line-height: 1.1; }
+    .subtitle { color: var(--muted); margin: 0; font-size: 0.95rem; }
+    .search-card {
+      background: rgba(17, 24, 39, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 20px 50px rgba(0,0,0,.25);
+      position: sticky;
+      top: 10px;
+      z-index: 2;
+    }
+    input {
+      width: 100%;
+      padding: 15px 16px;
+      font-size: 1.05rem;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--input);
+      color: var(--text);
+      outline: none;
+    }
+    input:focus { border-color: #93c5fd; box-shadow: 0 0 0 3px rgba(147,197,253,.18); }
+    .counts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; color: var(--muted); font-size: 0.85rem; }
+    .pill { border: 1px solid var(--border); border-radius: 999px; padding: 5px 9px; background: rgba(2, 6, 23, .55); }
+    .results { margin-top: 16px; display: grid; gap: 10px; }
+    .result, .unknown {
+      background: rgba(17, 24, 39, 0.86);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .unknown { border-color: rgba(245,158,11,.75); }
+    .topline { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+    .name { font-weight: 750; font-size: 1.02rem; }
+    .badge { flex: 0 0 auto; color: white; border-radius: 999px; padding: 5px 9px; font-weight: 750; font-size: 0.78rem; white-space: nowrap; }
+    .yes { background: var(--green); }
+    .no { background: var(--red); }
+    .unknown-badge { background: var(--yellow); color: #111827; }
+    .category { margin-top: 8px; color: var(--muted); font-size: 0.88rem; }
+    .notes { margin-top: 6px; color: #e2e8f0; font-size: 0.92rem; }
+    .empty { margin-top: 18px; color: var(--muted); text-align: left; border: 1px dashed var(--border); padding: 18px; border-radius: 16px; }
+    .suggestions { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; }
+    button {
+      border: 1px solid var(--border);
+      background: #020617;
+      color: var(--text);
+      border-radius: 999px;
+      padding: 7px 10px;
+      font-size: .86rem;
+      cursor: pointer;
+    }
+    footer { margin-top: 18px; color: var(--muted); font-size: 0.8rem; line-height: 1.4; }
+    mark { background: rgba(245, 158, 11, .35); color: inherit; border-radius: 4px; padding: 0 2px; }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>Duke NGT Parking Search</h1>
+      <p class="subtitle">Type a lot, garage, street name, or shortcut like PG2 / RD Garage.</p>
+    </header>
+
+    <section class="search-card">
+      <input id="search" type="search" placeholder="Example: PG2, Research, Trent, Chem" autocomplete="off" autofocus />
+      <div class="counts">
+        <span class="pill" id="totalCount">Loading...</span>
+        <span class="pill">Green = can access</span>
+        <span class="pill">Red = cannot access</span>
+        <span class="pill">Yellow = not in database</span>
+      </div>
+    </section>
+
+    <section class="results" id="results"></section>
+
+    <footer>
+      Data file: <strong>parking.json</strong>. Update that file when Duke Parking rules change.
+      Always follow posted signs and official Duke Parking instructions.
+    </footer>
+  </main>
+
+  <script>
+    const searchInput = document.getElementById("search");
+    const results = document.getElementById("results");
+    const totalCount = document.getElementById("totalCount");
+    let lots = [];
+
+    function normalize(text) {
+      return String(text || "")
+        .toLowerCase()
+        .replace(/[–—]/g, "-")
+        .replace(/[()#&.,]/g, " ")
+        .replace(/\bparking\b/g, " ")
+        .replace(/\blot\b/g, " lot")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function compact(text) {
+      return normalize(text).replace(/\s+/g, "");
+    }
+
+    function fields(item) {
+      return [item.name, item.category, item.notes, ...(item.aliases || [])].map(normalize).join(" ");
+    }
+
+    function levenshtein(a, b) {
+      a = compact(a); b = compact(b);
+      const m = a.length, n = b.length;
+      if (!m) return n; if (!n) return m;
+      const dp = Array.from({length: m + 1}, () => Array(n + 1).fill(0));
+      for (let i = 0; i <= m; i++) dp[i][0] = i;
+      for (let j = 0; j <= n; j++) dp[0][j] = j;
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          const cost = a[i-1] === b[j-1] ? 0 : 1;
+          dp[i][j] = Math.min(dp[i-1][j] + 1, dp[i][j-1] + 1, dp[i-1][j-1] + cost);
+        }
+      }
+      return dp[m][n];
+    }
+
+    function score(item, query) {
+      const q = normalize(query);
+      if (!q) return item.access ? 1 : 0.9;
+
+      const name = normalize(item.name);
+      const all = fields(item);
+      const aliases = (item.aliases || []).map(normalize);
+
+      if (name === q || aliases.includes(q)) return 100;
+      if (name.startsWith(q) || aliases.some(a => a.startsWith(q))) return 85;
+      if (name.includes(q) || aliases.some(a => a.includes(q))) return 70;
+      if (all.includes(q)) return 55;
+
+      const words = q.split(" ").filter(Boolean);
+      const hits = words.filter(w => all.includes(w)).length;
+      if (hits) return 25 + hits * 8;
+
+      // light typo support for short practical searches
+      const candidates = [name, ...aliases].filter(x => x.length <= 28);
+      const bestDistance = Math.min(...candidates.map(c => levenshtein(q, c)));
+      if (q.length >= 4 && bestDistance <= 2) return 35;
+      if (q.length >= 7 && bestDistance <= 3) return 28;
+
+      return 0;
+    }
+
+    function highlight(text, query) {
+      const q = normalize(query);
+      if (!q) return escapeHtml(text);
+      const safe = escapeHtml(text);
+      const words = q.split(" ").filter(w => w.length > 1).slice(0, 5);
+      if (!words.length) return safe;
+      const pattern = new RegExp("(" + words.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "gi");
+      return safe.replace(pattern, "<mark>$1</mark>");
+    }
+
+    function escapeHtml(text) {
+      return String(text || "").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+
+    function renderUnknown(query, suggestions) {
+      const q = escapeHtml(query.trim());
+      const suggestionButtons = suggestions.slice(0, 4).map(s =>
+        `<button type="button" onclick="useSuggestion('${escapeHtml(s.name).replace(/'/g, '&#39;')}')">${escapeHtml(s.name)}</button>`
+      ).join("");
+
+      results.innerHTML = `
+        <article class="unknown">
+          <div class="topline">
+            <div class="name">${q || "Unknown search"}</div>
+            <div class="badge unknown-badge">Not in database</div>
+          </div>
+          <div class="notes">
+            This name is not listed in your NGT parking database. That does not automatically prove it is accessible or restricted.
+            Verify with Duke Parking or posted signs if you are unsure.
+          </div>
+          ${suggestionButtons ? `<div class="category">Possible similar entries:</div><div class="suggestions">${suggestionButtons}</div>` : ""}
+        </article>
+      `;
+    }
+
+    window.useSuggestion = function(name) {
+      searchInput.value = name;
+      render();
+      searchInput.focus();
+    }
+
+    function render() {
+      const q = searchInput.value;
+      const matched = lots
+        .map(item => ({...item, _score: score(item, q)}))
+        .filter(item => item._score > 0)
+        .sort((a, b) => b._score - a._score || a.name.localeCompare(b.name));
+
+      if (q.trim() && matched.length === 0) {
+        const suggestions = lots
+          .map(item => ({...item, _distance: Math.min(levenshtein(q, item.name), ...(item.aliases || []).map(a => levenshtein(q, a)))}))
+          .sort((a, b) => a._distance - b._distance)
+          .slice(0, 4);
+        renderUnknown(q, suggestions);
+        return;
+      }
+
+      results.innerHTML = matched.map(item => `
+        <article class="result">
+          <div class="topline">
+            <div class="name">${highlight(item.name, q)}</div>
+            <div class="badge ${item.access ? "yes" : "no"}">${item.access ? "Can access" : "Cannot access"}</div>
+          </div>
+          <div class="category">${escapeHtml(item.category)}</div>
+          <div class="notes">${escapeHtml(item.notes || "")}</div>
+          ${(item.aliases && item.aliases.length) ? `<div class="category">Aliases: ${escapeHtml(item.aliases.join(", "))}</div>` : ""}
+        </article>
+      `).join("");
+    }
+
+    async function loadData() {
+      try {
+        const response = await fetch("parking.json", {cache: "no-store"});
+        lots = await response.json();
+        const yes = lots.filter(x => x.access).length;
+        const no = lots.filter(x => !x.access).length;
+        totalCount.textContent = `${yes} accessible / ${no} restricted`;
+        render();
+      } catch (error) {
+        results.innerHTML = `<div class="empty">Could not load parking.json. Make sure it is uploaded in the same folder as index.html.</div>`;
+        totalCount.textContent = "Data not loaded";
+      }
+    }
+
+    searchInput.addEventListener("input", render);
+    loadData();
+  </script>
+</body>
+</html>

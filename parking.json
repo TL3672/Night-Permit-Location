@@ -1,0 +1,475 @@
+[
+  {
+    "name": "705 Broad Street",
+    "access": true,
+    "category": "University Standard – Gated",
+    "notes": "NGT accessible.",
+    "aliases": []
+  },
+  {
+    "name": "Allen Lot – Lower Entrance",
+    "access": true,
+    "category": "University Standard – Gated",
+    "notes": "NGT accessible.",
+    "aliases": []
+  },
+  {
+    "name": "Allen Lot – Upper Entrance",
+    "access": true,
+    "category": "University Standard – Gated",
+    "notes": "NGT accessible.",
+    "aliases": []
+  },
+  {
+    "name": "Blue Zone",
+    "access": true,
+    "category": "University Standard – Gated",
+    "notes": "NGT accessible.",
+    "aliases": [
+      "Blue"
+    ]
+  },
+  {
+    "name": "Card Gym Lot",
+    "access": true,
+    "category": "University Standard – Gated",
+    "notes": "NGT accessible.",
+    "aliases": []
+  },
+  {
+    "name": "Carmichael Lot",
+    "access": true,
+    "category": "University Standard – Gated",
+    "notes": "NGT accessible.",
+    "aliases": []
+  },
+  {
+    "name": "Campus Drive Gated Lot",
+    "access": true,
+    "category": "University Standard – Gated",
+    "notes": "NGT accessible.",
+    "aliases": []
+  },
+  {
+    "name": "Chemistry Lot",
+    "access": true,
+    "category": "University Standard – Gated",
+    "notes": "NGT accessible.",
+    "aliases": [
+      "Chem Lot",
+      "Chemistry",
+      "Chem"
+    ]
+  },
+  {
+    "name": "Circuit Lot",
+    "access": true,
+    "category": "University Standard – Gated",
+    "notes": "NGT accessible.",
+    "aliases": []
+  },
+  {
+    "name": "FEL Lab Lot",
+    "access": true,
+    "category": "University Standard – Gated",
+    "notes": "NGT accessible.",
+    "aliases": []
+  },
+  {
+    "name": "Fuqua Lot",
+    "access": true,
+    "category": "University Standard – Gated",
+    "notes": "Fuqua affiliation required.",
+    "aliases": [
+      "Fuqua"
+    ]
+  },
+  {
+    "name": "Green Zone (Grounds Lot)",
+    "access": true,
+    "category": "University Standard – Gated",
+    "notes": "NGT accessible.",
+    "aliases": [
+      "Green Zone",
+      "Grounds Lot",
+      "Green"
+    ]
+  },
+  {
+    "name": "LaSalle Upper Gated Lot",
+    "access": true,
+    "category": "University Standard – Gated",
+    "notes": "NGT accessible.",
+    "aliases": []
+  },
+  {
+    "name": "Law Lot",
+    "access": true,
+    "category": "University Standard – Gated",
+    "notes": "Law School affiliation required.",
+    "aliases": [
+      "Law"
+    ]
+  },
+  {
+    "name": "Parking Garage IV (Bryan Center)",
+    "access": true,
+    "category": "University Standard – Gated / Health System",
+    "notes": "Also known as Bryan Center Garage / PG4.",
+    "aliases": [
+      "PG4",
+      "Garage 4",
+      "Parking Garage 4",
+      "Bryan Center Garage",
+      "BC Garage"
+    ]
+  },
+  {
+    "name": "Public Policy Lot",
+    "access": true,
+    "category": "University Standard – Gated",
+    "notes": "Sanford School affiliation required.",
+    "aliases": [
+      "Sanford Lot",
+      "Public Policy",
+      "Sanford"
+    ]
+  },
+  {
+    "name": "Science Drive Garage",
+    "access": true,
+    "category": "University Standard – Gated",
+    "notes": "Visitor level excluded.",
+    "aliases": [
+      "Science Garage",
+      "SD Garage",
+      "Science Drive"
+    ]
+  },
+  {
+    "name": "Science Lot",
+    "access": true,
+    "category": "University Standard – Gated",
+    "notes": "Math & Physics affiliation required.",
+    "aliases": [
+      "Math Physics Lot",
+      "Physics Lot",
+      "Math Lot"
+    ]
+  },
+  {
+    "name": "Smith Warehouse North Lot",
+    "access": true,
+    "category": "University Standard – Gated",
+    "notes": "NGT accessible.",
+    "aliases": []
+  },
+  {
+    "name": "Smith Warehouse South Lot",
+    "access": true,
+    "category": "University Standard – Gated",
+    "notes": "NGT accessible.",
+    "aliases": []
+  },
+  {
+    "name": "Duke University Road Lot #1",
+    "access": true,
+    "category": "University Standard – Non-Gated & Street",
+    "notes": "NGT accessible.",
+    "aliases": [
+      "Duke University Road 1",
+      "Duke Road Lot 1",
+      "DU Road Lot 1"
+    ]
+  },
+  {
+    "name": "Duke University Road Lot #2",
+    "access": true,
+    "category": "University Standard – Non-Gated & Street",
+    "notes": "NGT accessible.",
+    "aliases": [
+      "Duke University Road 2",
+      "Duke Road Lot 2",
+      "DU Road Lot 2"
+    ]
+  },
+  {
+    "name": "Jogging Trail Lot",
+    "access": true,
+    "category": "University Standard – Non-Gated & Street",
+    "notes": "NGT accessible.",
+    "aliases": []
+  },
+  {
+    "name": "Edens Drive",
+    "access": true,
+    "category": "University Standard – Non-Gated & Street",
+    "notes": "Non-reserved spaces only.",
+    "aliases": []
+  },
+  {
+    "name": "Ungated Chemistry Lot",
+    "access": true,
+    "category": "University Standard – Non-Gated & Street",
+    "notes": "NGT accessible.",
+    "aliases": [
+      "Ungated Chem Lot",
+      "Ungated Chemistry",
+      "Chem Ungated"
+    ]
+  },
+  {
+    "name": "Towerview Road Parallel Street Spaces",
+    "access": true,
+    "category": "University Standard – Non-Gated & Street",
+    "notes": "NGT accessible.",
+    "aliases": []
+  },
+  {
+    "name": "Circuit Drive Parallel Street Spaces",
+    "access": true,
+    "category": "University Standard – Non-Gated & Street",
+    "notes": "NGT accessible.",
+    "aliases": []
+  },
+  {
+    "name": "Diet & Fitness Lot",
+    "access": true,
+    "category": "University Standard – Non-Gated & Street",
+    "notes": "NGT accessible.",
+    "aliases": []
+  },
+  {
+    "name": "Swift Avenue Yellow Zone Lot",
+    "access": true,
+    "category": "University Standard – Non-Gated & Street",
+    "notes": "NGT accessible.",
+    "aliases": []
+  },
+  {
+    "name": "Center for Documentary Studies Lot",
+    "access": true,
+    "category": "University Standard – Non-Gated & Street",
+    "notes": "NGT accessible.",
+    "aliases": [
+      "Documentary Studies",
+      "CDS Lot",
+      "CDS"
+    ]
+  },
+  {
+    "name": "East Campus Ungated Lots",
+    "access": true,
+    "category": "University Standard – Non-Gated & Street",
+    "notes": "NGT accessible.",
+    "aliases": []
+  },
+  {
+    "name": "GC Lot",
+    "access": true,
+    "category": "Health System Standard",
+    "notes": "NGT accessible.",
+    "aliases": [
+      "GC"
+    ]
+  },
+  {
+    "name": "H Lot",
+    "access": true,
+    "category": "Health System Standard",
+    "notes": "NGT accessible.",
+    "aliases": [
+      "H"
+    ]
+  },
+  {
+    "name": "Hock Garage",
+    "access": true,
+    "category": "Health System Standard",
+    "notes": "NGT accessible.",
+    "aliases": [
+      "Hock"
+    ]
+  },
+  {
+    "name": "Parking Garage I (Trent Drive Entrance)",
+    "access": true,
+    "category": "Health System Standard",
+    "notes": "Use Trent Drive entrance.",
+    "aliases": [
+      "PG1",
+      "Garage 1",
+      "Parking Garage 1",
+      "Trent Garage",
+      "Trent Drive Garage"
+    ]
+  },
+  {
+    "name": "Parking Garage II",
+    "access": true,
+    "category": "Health System Standard",
+    "notes": "NGT accessible.",
+    "aliases": [
+      "PG2",
+      "Garage 2",
+      "Parking Garage 2"
+    ]
+  },
+  {
+    "name": "Parking Garage III",
+    "access": true,
+    "category": "Health System Standard",
+    "notes": "NGT accessible.",
+    "aliases": [
+      "PG3",
+      "Garage 3",
+      "Parking Garage 3"
+    ]
+  },
+  {
+    "name": "PL Lot",
+    "access": true,
+    "category": "Health System Standard",
+    "notes": "NGT accessible.",
+    "aliases": [
+      "PL"
+    ]
+  },
+  {
+    "name": "Research Drive Garage",
+    "access": true,
+    "category": "Health System Standard",
+    "notes": "Visitor and reserved levels excluded.",
+    "aliases": [
+      "RD Garage",
+      "Research Garage",
+      "Research Drive",
+      "RDG"
+    ]
+  },
+  {
+    "name": "Trent Lot",
+    "access": true,
+    "category": "Health System Standard",
+    "notes": "NGT accessible.",
+    "aliases": [
+      "Trent"
+    ]
+  },
+  {
+    "name": "Abele (Main) Quadrangle",
+    "access": false,
+    "category": "Restricted",
+    "notes": "NGT not accepted.",
+    "aliases": [
+      "Abele Quad",
+      "Main Quad",
+      "Abele"
+    ]
+  },
+  {
+    "name": "Bryan Research Garage",
+    "access": false,
+    "category": "Restricted",
+    "notes": "NGT not accepted.",
+    "aliases": [
+      "Bryan Research",
+      "BRG"
+    ]
+  },
+  {
+    "name": "Nursing School Lot",
+    "access": false,
+    "category": "Restricted",
+    "notes": "NGT not accepted.",
+    "aliases": [
+      "Nursing Lot",
+      "School of Nursing Lot"
+    ]
+  },
+  {
+    "name": "Research Drive Garage – Visitor & Reserved Levels",
+    "access": false,
+    "category": "Restricted",
+    "notes": "Only visitor and reserved levels are excluded.",
+    "aliases": [
+      "Research Visitor Level",
+      "Research Reserved Level",
+      "RD Garage Visitor",
+      "RD Garage Reserved"
+    ]
+  },
+  {
+    "name": "Science Drive Garage – Visitor Level",
+    "access": false,
+    "category": "Restricted",
+    "notes": "Only visitor level is excluded.",
+    "aliases": [
+      "Science Visitor Level",
+      "SD Garage Visitor"
+    ]
+  },
+  {
+    "name": "Snyderman Building",
+    "access": false,
+    "category": "Restricted",
+    "notes": "NGT not accepted.",
+    "aliases": []
+  },
+  {
+    "name": "Student Wellness Lot",
+    "access": false,
+    "category": "Restricted",
+    "notes": "NGT not accepted.",
+    "aliases": [
+      "Wellness Lot",
+      "Student Wellness"
+    ]
+  },
+  {
+    "name": "Yearby Avenue Valet Lot",
+    "access": false,
+    "category": "Restricted",
+    "notes": "NGT not accepted.",
+    "aliases": [
+      "Yearby Valet",
+      "Yearby"
+    ]
+  },
+  {
+    "name": "Individual Building Lots on Chapel Drive and Campus Drive",
+    "access": false,
+    "category": "Restricted",
+    "notes": "NGT not accepted.",
+    "aliases": []
+  },
+  {
+    "name": "Wannamaker Extension",
+    "access": false,
+    "category": "Restricted",
+    "notes": "NGT not accepted.",
+    "aliases": []
+  },
+  {
+    "name": "Whitford Drive & Whitford Gated Lot",
+    "access": false,
+    "category": "Restricted",
+    "notes": "NGT not accepted.",
+    "aliases": [
+      "Whitford",
+      "Whitford Lot",
+      "Whitford Gated"
+    ]
+  },
+  {
+    "name": "Blue Light Living Lot & Garage",
+    "access": false,
+    "category": "Restricted",
+    "notes": "NGT not accepted.",
+    "aliases": [
+      "Blue Light Living",
+      "BLL",
+      "Blue Light Garage"
+    ]
+  }
+]
